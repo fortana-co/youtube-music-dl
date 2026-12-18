@@ -49,7 +49,7 @@ packages = ["youtube_music_dl"]
 "skills/youtube-music-dl/SKILL.md" = "youtube_music_dl/SKILL.md"
 
 [dependency-groups]
-dev = ["ruff", "pyright", "pytest>=8"]
+dev = ["ruff", "ty", "pytest>=8"]
 
 [tool.ruff]
 line-length = 120
@@ -66,6 +66,9 @@ ignore = [
     # whole run, and each one already reports what it swallowed.
     "BLE001",
 ]
+
+[tool.ty.src]
+include = ["youtube_music_dl", "tests"]
 
 [tool.pytest.ini_options]
 markers = [

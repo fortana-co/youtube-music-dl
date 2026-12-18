@@ -136,7 +136,7 @@ This project uses [uv](https://docs.astral.sh/uv/) for packaging and development
 uv sync
 ```
 
-By default this creates a virtual environment at `.venv` in the repo root (the standard location `uv` uses) and installs all dependencies into it, including dev tools. `pyrightconfig.json` points `pyright` at this `.venv`, so type checking can resolve `yt-dlp`, `mutagen`, and the other deps.
+By default this creates a virtual environment at `.venv` in the repo root (the standard location `uv` uses) and installs all dependencies into it, including dev tools. `ty` finds this `.venv` automatically, so type checking can resolve `yt-dlp`, `mutagen`, and the other deps.
 
 `uv sync` installs the project as an editable install in `.venv`, so running it through `uv run` always reflects your latest code:
 
@@ -144,9 +144,9 @@ By default this creates a virtual environment at `.venv` in the repo root (the s
 uv run youtube-music-dl ...
 ```
 
-Run other tools the same way with `uv run`, e.g. `uv run pyright`, or activate the environment with `source .venv/bin/activate`.
+Run other tools the same way with `uv run`, e.g. `uv run ty check`, or activate the environment with `source .venv/bin/activate`.
 
-Run `cd .git/hooks && ln -s -f ../../pre-push` to install the `pre-push` hook to ensure you can't push anything that doesn't pass ruff, pyright and pytest.
+Run `cd .git/hooks && ln -s -f ../../pre-push` to install the `pre-push` hook to ensure you can't push anything that doesn't pass ruff, ty and pytest.
 
 ### Style
 
@@ -159,7 +159,7 @@ Uses [ruff](https://docs.astral.sh/ruff/) for formatting, linting, and import so
 
 - `uv run pytest`
 - `uv run pytest -m "not youtube"` (omit tests that download audio from youtube)
-- `uv run pyright`
+- `uv run ty check`
 
 ### Install locally
 
